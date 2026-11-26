@@ -596,6 +596,10 @@ pub fn NodeEnvWith(comptime fixes: pos.Fixes, comptime brk: Break, comptime dete
         st: *sn.State,
         pawn_hash: *PawnHash,
         tables: *[2]sn.HashTable,
+        shared_tt: ?*@import("smp_hash.zig").Table = null,
+        high_slot: usize = 0,
+        worker_id: u8 = 0,
+        peer_hits: u64 = 0,
         game_keys: []const u48,
         /// The tests' record of the node's makes, entries and returns (a field of the test
         /// build only: the engine's root counts them as they happen, engine_root `StopCtx`,
@@ -960,7 +964,7 @@ pub fn NodeEnvWith(comptime fixes: pos.Fixes, comptime brk: Break, comptime dete
 
         fn count(c: *Self, comptime m: Method) void {
             c.assertEntered();
-            c.calls.getPtr(m).* += 1;
+            if (builtin.is_test) c.calls.getPtr(m).* += 1;
         }
 
         /// Run the node `side` at `ply` from the test image's state (the node tests, as
@@ -984,7 +988,7 @@ pub fn NodeEnvWith(comptime fixes: pos.Fixes, comptime brk: Break, comptime dete
         /// 1E9D:7514: not bound (the UCI layer sets the stop flag at the root's count).
         pub fn poll(c: *Self) void {
             c.count(.poll);
-            c.polls += 1;
+            if (builtin.is_test) c.polls += 1;
         }
 
         pub fn isRepetition(c: *Self, ply: i16) bool {
@@ -1016,15 +1020,27 @@ pub fn NodeEnvWith(comptime fixes: pos.Fixes, comptime brk: Break, comptime dete
 
         pub fn probe(c: *Self, side: sn.Side, index: u32) void {
             c.count(.probe);
+            if (c.shared_tt) |t| {
+                c.peer_hits += @intFromBool(t.probe(side, c.st.p.hash_key, c.worker_id, &c.st.hash_entry));
+                return;
+            }
             c.tables[side].probe(index, &c.st.hash_entry);
         }
 
         pub fn store(c: *Self, side: sn.Side, index: u32) void {
             c.count(.store);
+            if (c.shared_tt) |t| {
+                c.high_slot = @max(c.high_slot, t.store(side, c.st.p.hash_key, c.worker_id, &c.st.hash_entry));
+                return;
+            }
             c.tables[side].store(index, &c.st.hash_entry);
         }
 
         pub fn prefetchProbe(c: *Self, side: sn.Side, index: u32) void {
+            if (c.shared_tt) |t| {
+                @prefetch(&t.slots[t.index(side, c.st.p.hash_key)], .{});
+                return;
+            }
             c.tables[side].prefetch(index);
         }
 

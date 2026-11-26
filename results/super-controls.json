@@ -1,0 +1,141 @@
+{
+  "sha256": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b",
+  "by_threads": {
+    "4": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.047
+      },
+      "bounded_nodes": 299761,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "8": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.047
+      },
+      "bounded_nodes": 300048,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "12": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.015
+      },
+      "bounded_nodes": 300019,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "16": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.219
+      },
+      "bounded_nodes": 299972,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "20": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.219
+      },
+      "bounded_nodes": 299449,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "24": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.218
+      },
+      "bounded_nodes": 299846,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "28": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.218
+      },
+      "bounded_nodes": 299666,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    },
+    "32": {
+      "timings": {
+        "stop": 0.0,
+        "ponderhit": 0.203
+      },
+      "bounded_nodes": 275294,
+      "moves": [
+        "e2e8",
+        "e7e1",
+        "e6e8",
+        "e3e1",
+        "e5d6",
+        "e4d3",
+        "h7h8q",
+        "h2h1q"
+      ]
+    }
+  }
+}

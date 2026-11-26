@@ -9,20 +9,14 @@
 
 const std = @import("std");
 
-const exe = @embedFile("mcp8_exe");
+const initialized = @embedFile("dgroup");
 
 /// The relative segment of DGROUP.
 pub const dgroup_segment = 0x61E4;
 
-const dgroup_file_offset: usize = blk: {
-    if (!std.mem.eql(u8, exe[0..2], "MZ")) @compileError("mcp8_exe is not an MZ executable");
-    const header_paragraphs = std.mem.readInt(u16, exe[8..10], .little);
-    break :blk @as(usize, header_paragraphs) * 16 + dgroup_segment * 16;
-};
-
 /// `n` bytes of DGROUP's initial contents from offset `addr`.
 pub fn dgroup(comptime addr: usize, comptime n: usize) [n]u8 {
-    return exe[dgroup_file_offset + addr ..][0..n].*;
+    return initialized[addr..][0..n].*;
 }
 
 test "DGROUP is where the header says: the exchange values at DG:1A71" {

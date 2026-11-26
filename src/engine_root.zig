@@ -344,6 +344,19 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         test_img: if (builtin.is_test) *Image else void,
         test_far: if (builtin.is_test) *Far else void,
         node_state: *sn.State,
+        shared_owner: ?*@import("smp_hash.zig").Table = null,
+        peers: [31]?*Self = @splat(null),
+        configured_threads: u8 = 1,
+        helper_id: u8 = 0,
+        team: ?*@import("smp_iteration.zig").Team = null,
+        group_id: u8 = 255,
+        waiting_depth: i8 = 0,
+        adopted_iterations: u32 = 0,
+        leader: ?*Self = null,
+        finish_helpers: std.atomic.Value(bool) = .init(false),
+        published_nodes: std.atomic.Value(u64) align(64) = .init(0),
+        helpers_with_nodes: u8 = 0,
+        peers_nodes: u64 = 0,
         pawn_hash: *PawnHash,
         tables: *[2]sn.HashTable,
         /// The game record (far segment 5A7B), persistent for the root's life (Stage B
@@ -356,7 +369,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         eval_in: evaltables.Inputs = .{},
         node: NodeEnv,
         /// The search's events (makes, node entries, root_move_search entries) when
-        /// `trace` is set (the tests); the line hash is kept in any case. The search below
+        /// `trace` is set (the tests); test builds also keep a move-sequence digest. The search below
         /// the root counts and hashes each make and node entry as it happens (`StopCtx`
         /// `applyMove`, `child`): nothing is kept per event unless `trace` is set.
         events: std.ArrayList(Event) = .empty,
@@ -438,7 +451,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         image_brackets: u64 = 0,
         checkpoints: u64 = 0,
 
-        pub const StopCause = enum { none, request, node_limit };
+        pub const StopCause = enum { none, request, node_limit, team_result };
 
         /// Allocates the node's state, the members, the game record and two main hash
         /// tables of `slots` 10-byte slots each (3,145,728 for the original's 30,720 KB
@@ -459,16 +472,32 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
                 break :blk f;
             } else {};
             const st = try gpa.create(sn.State);
+            errdefer if (builtin.is_test) {
+                gpa.destroy(img);
+                gpa.destroy(far);
+            };
+            errdefer gpa.destroy(st);
             st.* = .{};
             const ph = try gpa.create(PawnHash);
+            errdefer gpa.destroy(ph);
             ph.* = .{};
             const tables = try gpa.create([2]sn.HashTable);
+            errdefer gpa.destroy(tables);
+            var initialized: usize = 0;
+            errdefer for (tables[0..initialized]) |t| {
+                gpa.free(t.slots);
+                gpa.free(t.written);
+            };
             for (tables) |*t| {
-                t.* = .{ .slots = try gpa.alloc([10]u8, slots), .written = try gpa.alloc(u32, written_room) };
+                const buffer = try gpa.alloc([10]u8, slots);
+                errdefer gpa.free(buffer);
+                t.* = .{ .slots = buffer, .written = try gpa.alloc(u32, if (slots == 0) 0 else written_room) };
                 @memset(std.mem.sliceAsBytes(t.slots), 0);
                 t.pristine = true;
+                initialized += 1;
             }
             const rec = try gpa.create(gamemove.GameRecord);
+            errdefer gpa.destroy(rec);
             rec.* = .{};
             s.* = .{
                 .gpa = gpa,
@@ -482,6 +511,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
             };
             if (builtin.is_test) s.node.codec.img = img;
             s.node.dom = try est.Members.create(gpa);
+            errdefer s.node.dom.destroy(gpa);
             try s.node.bindGameVars();
             try s.node.bindTimeState();
             // The members from the C start-up's image, once (Stage B step 8, stage 8: the
@@ -616,6 +646,8 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
 
         pub fn deinit(s: *Self) void {
             const gpa = s.gpa;
+            for (s.peers) |peer| if (peer) |h| h.deinit();
+            if (s.shared_owner) |t| t.deinit(gpa);
             for (s.tables) |*t| {
                 gpa.free(t.slots);
                 gpa.free(t.written);
@@ -643,6 +675,13 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         /// Start the counts and the line hash of a new search (the oracle starts them at
         /// the entry of prepare_eval).
         pub fn beginSearch(s: *Self) void {
+            s.adopted_iterations = 0;
+            s.waiting_depth = 0;
+            s.node.high_slot = 0;
+            s.node.peer_hits = 0;
+            s.peers_nodes = 0;
+            s.helpers_with_nodes = 0;
+            s.published_nodes.store(0, .monotonic);
             s.line = .init(.{});
             s.makes = 0;
             s.nodes = 0;
@@ -659,8 +698,8 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         /// line hash, and, when tracing, recorded, as it happens.
         inline fn countMake(s: *Self, ply: u8, from: u8, to: u8, flag: u8) void {
             s.makes += 1;
-            s.line.update(&.{ ply, from, to, flag });
-            if (s.trace) s.traceEvent(.{ .make = .{ .ply = ply, .from = from, .to = to, .flag = flag } });
+            if (builtin.is_test) s.line.update(&.{ ply, from, to, flag });
+            if (builtin.is_test and s.trace) s.traceEvent(.{ .make = .{ .ply = ply, .from = from, .to = to, .flag = flag } });
         }
 
         /// A node entry (the node at the root's call, `node`, and every child below it,
@@ -672,7 +711,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         inline fn countNode(s: *Self, side: sn.Side, ply: i16, alpha: i16, beta: i16) void {
             s.nodes += 1;
             if (ply > s.max_ply) s.max_ply = ply;
-            if (s.trace) s.traceEvent(.{ .node = .{ .side = side, .ply = ply, .alpha = alpha, .beta = beta } });
+            if (builtin.is_test and s.trace) s.traceEvent(.{ .node = .{ .side = side, .ply = ply, .alpha = alpha, .beta = beta } });
         }
 
         /// One event of the trace (the tests' `trace`; the engine never sets it).
@@ -846,18 +885,30 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
                 const time_test = s.live_nodes & 1023 == 0 or s.loop_entries == 1;
                 const request_test = s.node_tick & 1023 == 0;
                 if (!request_test and !time_test) return;
+                if (s.leader) |main| {
+                    s.published_nodes.store(s.live_nodes, .monotonic);
+                    if (main.finish_helpers.load(.acquire)) {
+                        s.node_state.stop = 1;
+                        s.stop_fired = true;
+                        s.stop_cause = .request;
+                    }
+                    return;
+                }
                 const o = s.observer orelse return;
-                if (!o.stopRequested(o.ctx, s.live_nodes, request_test, time_test)) return;
+                if (o.stopRequested(o.ctx, s.live_nodes, request_test, time_test)) {
+                    s.stop_cause = .request;
+                } else if (s.waiting_depth > 0 and s.team.?.deepest.load(.acquire) >= s.waiting_depth) {
+                    s.stop_cause = .team_result;
+                } else return;
                 s.node_state.stop = 1;
                 s.stop_fired = true;
-                s.stop_cause = .request;
             }
 
             /// NodeEnv.run with the count, on the members (the node domain, which the root
             /// never leaves). The root counts this node's entry itself (`node`).
             pub fn run(w: *StopCtx, side: sn.Side, legal: *i16, beta: i16, alpha: i16, ply: i16) i16 {
                 const c = &w.s.node;
-                c.nodes += 1;
+                if (builtin.is_test) c.nodes += 1;
                 w.tick();
                 return sn.Node(StopCtx).search(w, c.st, side, legal, beta, alpha, ply, 0);
             }
@@ -866,8 +917,10 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
             /// (`countNode`) as it happens.
             pub fn child(w: *StopCtx, side: sn.Side, legal: *i16, beta: i16, alpha: i16, ply: i16) i16 {
                 const c = &w.s.node;
-                c.calls.getPtr(.child).* += 1;
-                c.nodes += 1;
+                if (builtin.is_test) {
+                    c.calls.getPtr(.child).* += 1;
+                    c.nodes += 1;
+                }
                 w.s.countNode(side, ply, alpha, beta);
                 w.tick();
                 return sn.Node(StopCtx).search(w, c.st, side, legal, beta, alpha, ply, 0);
@@ -1025,7 +1078,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         /// in `RootVars` and `ProgramVars` (Stage B step 8, stage 7).
         fn hashResize(s: *Self) u16 {
             const t = hashResizeAt(s.home());
-            if (hashsize.slots(t) > s.tables[0].slots.len) s.fail("hash tables of {d} slots needed, {d} allocated", .{ hashsize.slots(t), s.tables[0].slots.len });
+            if (s.node.shared_tt == null and hashsize.slots(t) > s.tables[0].slots.len) s.fail("hash tables of {d} slots needed, {d} allocated", .{ hashsize.slots(t), s.tables[0].slots.len });
             return t.enabled;
         }
 
@@ -1040,7 +1093,7 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         pub fn hashMenu(s: *Self, typed_kb: i32) bool {
             const cleared = hashMenuAt(s.home(), typed_kb);
             const need = hashsize.slots(hashTablesAt(s.home()));
-            if (need > s.tables[0].slots.len) s.fail("hash tables of {d} slots needed, {d} allocated", .{ need, s.tables[0].slots.len });
+            if (s.node.shared_tt == null and need > s.tables[0].slots.len) s.fail("hash tables of {d} slots needed, {d} allocated", .{ need, s.tables[0].slots.len });
             if (cleared) for (s.tables) |*t| t.clear();
             return cleared;
         }
@@ -1499,13 +1552,105 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
         pub const LoopEnv = struct {
             s: *Self,
             st: *rs.RootState,
+            scouting: bool = false,
 
+            pub fn nextWorkerDepth(e: *LoopEnv, current: i8, next: i8) i8 {
+                const team = e.s.team orelse return next;
+                if (e.s.helper_id <= team.group_count or
+                    e.st.mate_mode.* != 0 or e.st.last_score.* >= 19700) return next;
+                return @import("smp_iteration.zig").nextDepth(current, next, e.st.loop_limit.*,
+                    team.frontier.load(.monotonic), e.s.helper_id - team.group_count - 1);
+            }
+            fn finishedGroup(e: *LoopEnv, move: [4]u8) ?*const @import("smp_iteration.zig").Team.Group {
+                const t = e.s.team orelse return null;
+                const st = e.st;
+                if (e.s.leader != null or st.stop.* != 0 or st.level.* != 3 or st.mate_mode.* != 0 or
+                    st.excluded_count.* != 0 or st.ply_ceiling.* != st.default_ceiling.* or
+                    (st.random_off.* == 0 and st.random_limit.* != 0)) return null;
+                return t.groupFor(st.depth.*, move);
+            }
+            pub fn refuted(e: *LoopEnv, move: [4]u8, alpha: i16) bool {
+                const g = e.finishedGroup(move) orelse return false;
+                return g.score <= alpha and alpha > -19700 and alpha < 19700;
+            }
+            pub fn exactChild(e: *LoopEnv, move: [4]u8) ?i16 {
+                // Bishop underpromotions have a root-only score adjustment.
+                // Re-search them normally so the adjustment is applied once.
+                if (move[2] == 3) return null;
+                const g = e.finishedGroup(move) orelse return null;
+                if (!std.mem.eql(u8, move[0..3], g.best[0..3])) return null;
+                @memcpy(e.st.child_pv[0..g.len-1], g.pv[1..g.len]);
+                e.st.child_pv_length.* = @intCast(g.len);
+                return g.score;
+            }
+
+            fn searchIteration(e: *LoopEnv, hi: i16, lo: i16) i16 {
+                const s = e.s;
+                const st = e.st;
+                const team = s.team orelse return rs.rootSearch(st, e, root_search_bp, hi, lo);
+                if (s.leader != null) {
+                    if (s.group_id > 0 and s.helper_id <= team.group_count and st.depth.* >= 4 and
+                        st.depth.* < 36 and st.level.* == 3 and st.mate_mode.* == 0 and lo > -19700 and
+                        (st.random_off.* != 0 or st.random_limit.* == 0) and st.ply_ceiling.* == st.default_ceiling.*) {
+                        const d: usize = @intCast(st.depth.*);
+                        const threshold = @max(team.best_score[d].load(.acquire), team.best_score[d-1].load(.acquire));
+                        if (threshold > lo and threshold < 19000) {
+                            const ceiling = @max(hi, threshold + 1);
+                            e.scouting = true;
+                            const scout = rs.rootSearch(st, e, root_search_bp, ceiling, threshold);
+                            e.scouting = false;
+                            if (st.stop.* != 0) return scout;
+                            if (scout > threshold) {
+                                team.publishGroup(s.group_id, st, scout, threshold, ceiling, s.max_ply);
+                                return scout;
+                            }
+                            team.publishUpper(s.group_id, st, threshold);
+                            if (team.best_score[d].load(.acquire) >= threshold) return threshold;
+                            // A previous-depth hint alone cannot settle this group.
+                            // Obtain its score at the current depth if still competitive.
+                        }
+                    }
+                    const result = rs.rootSearch(st, e, root_search_bp, hi, lo);
+                    if (s.helper_id > team.group_count)
+                        team.publish(st, result, lo, hi, s.max_ply)
+                    else team.publishGroup(s.group_id, st, result, lo, hi, s.max_ply);
+                    return result;
+                }
+                const depth = st.depth.*;
+                team.frontier.store(depth, .monotonic);
+                if (s.node_limit != 0 or st.level.* != 3 or st.mate_mode.* != 0 or st.excluded_count.* != 0 or
+                    st.stop.* != 0 or st.ply_ceiling.* != st.default_ceiling.*)
+                    return rs.rootSearch(st, e, root_search_bp, hi, lo);
+                s.waiting_depth = depth;
+                defer s.waiting_depth = 0;
+                if (team.bestAtLeast(depth) == null) {
+                    const result = rs.rootSearch(st, e, root_search_bp, hi, lo);
+                    if (s.stop_cause != .team_result) return result;
+                    // This stop unwound only the duplicate subtree. Its full
+                    // result is already immutable and every real stop takes priority.
+                    st.stop.* = 0;
+                    s.stop_fired = false;
+                    s.stop_cause = .none;
+                    if (st.search_over.* != 0 and (result >= 19700 or result <= -19700)) return result;
+                }
+                const ready = team.bestAtLeast(depth).?;
+                st.depth.* = ready.d;
+                st.iteration.* = @intCast(ready.d);
+                const horizon: u16 = @intCast(ready.d);
+                st.ply_limit2.* = horizon + 2;
+                st.ply_limit4.* = horizon + 4;
+                st.ply_limit6.* = horizon + 6;
+                ready.result.apply(st);
+                s.max_ply = @max(s.max_ply, ready.result.sel_ply);
+                s.adopted_iterations += 1;
+                return ready.result.score;
+            }
             pub fn call(e: *LoopEnv, site: u16, callee: rs.Callee, args: []const u16) u32 {
                 const s = e.s;
                 switch (callee) {
                     // The loop's own calls: the port's routines on the same state.
                     .root_search => {
-                        const r = rs.rootSearch(e.st, e, root_search_bp, @bitCast(args[0]), @bitCast(args[1]));
+                        const r = e.searchIteration(@bitCast(args[0]), @bitCast(args[1]));
                         if (s.observer) |o| {
                             // The end of the search after this iteration: the loop limit
                             // DG:64 (written only by main before the loop, rootprep 0000:13F6
@@ -1610,11 +1755,142 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
             const d = s.node.dom;
             rs.bindRoot(st, &d.rv, &d.pg);
             rs.bindDomain(st, s.node_state, &d.p, &d.ev, &d.tv, &d.s);
+            if (s.leader) |main| {
+                const n: usize = @intCast(st.legal_count.*);
+                const verify_full = if (s.team) |team| s.helper_id > team.group_count else false;
+                var count = n;
+                if (!verify_full) {
+                    const helpers = main.configured_threads - 1;
+                    s.group_id = s.helper_id - 1;
+                    count = @import("smp_root.zig").assign(st.root_moves[0..n], st.root_scores[0..n],
+                        s.group_id, if (s.team) |team| team.group_count else helpers);
+                } else if (n > 1) {
+                    // Keep the leading move for half the full-root workers; the
+                    // others try a contender first, entirely within the legal prefix.
+                    const offset = (s.helper_id / 4) % @min(n, 4);
+                    std.mem.rotate([4]u8, st.root_moves[0..n], offset);
+                    std.mem.rotate(i16, st.root_scores[0..n], offset);
+                }
+                // Both the iteration loop and its between-depth re-sort must
+                // operate on the same private list.
+                st.root_move_count.* = @intCast(count);
+                st.legal_count.* = @intCast(count);
+            }
             s.stop_armed = true;
             s.stop_fired = false;
             s.loop_entries = 0;
             rs.iterationLoop(st, &e, main_bp);
             s.stop_armed = false;
+        }
+
+        pub fn configureResources(s: *Self, mb: u32, threads: u8) !void {
+            const extended = threads > 1 or mb != 60;
+            const old = s.shared_owner;
+            const bytes = @as(usize, mb) * 1024 * 1024;
+            const replace = extended and (old == null or old.?.slots.len != bytes / 16);
+            const fresh = if (replace) try @import("smp_hash.zig").Table.init(s.gpa, mb) else null;
+            errdefer if (fresh) |t| t.deinit(s.gpa);
+            var legacy: [2][][10]u8 = .{ &.{}, &.{} };
+            errdefer for (legacy) |buffer| s.gpa.free(buffer);
+            if (!extended and old != null) {
+                for (&legacy) |*buffer| {
+                    buffer.* = try s.gpa.alloc([10]u8, 3_145_728);
+                    @memset(std.mem.sliceAsBytes(buffer.*), 0);
+                }
+            }
+            var staged: [31]?*Self = @splat(null);
+            errdefer for (staged) |peer| if (peer) |h| h.deinit();
+            for (0..threads - 1) |i| {
+                if (s.peers[i] == null) staged[i] = try Self.init(s.gpa, 0);
+            }
+            for (&s.peers, 0..) |*peer, i| {
+                if (i >= threads - 1) {
+                    if (peer.*) |h| h.deinit();
+                    peer.* = null;
+                } else if (staged[i]) |h| peer.* = h;
+            }
+            if (extended and old == null or !extended and old != null) {
+                for (s.tables, 0..) |*t, i| {
+                    s.gpa.free(t.slots);
+                    t.* = .{ .slots = legacy[i], .written = t.written, .pristine = true };
+                }
+            }
+            s.shared_owner = if (extended) fresh orelse old else null;
+            s.node.shared_tt = s.shared_owner;
+            if (s.shared_owner) |t| t.shared = threads > 1;
+            if ((replace or !extended) and old != null) old.?.deinit(s.gpa);
+            s.configured_threads = threads;
+        }
+
+        fn helperMain(h: *Self) void {
+            h.iterate();
+            h.published_nodes.store(h.nodes, .release);
+        }
+
+        pub fn reportNodes(s: *const Self) u64 {
+            var total = s.nodes;
+            for (s.peers[0 .. s.configured_threads - 1]) |peer| {
+                if (peer) |h| total += h.published_nodes.load(.monotonic);
+            }
+            return total;
+        }
+
+        fn iterateTeam(s: *Self) void {
+            if (s.configured_threads == 1 or s.node_limit == 1) {
+                s.iterate();
+                return;
+            }
+            const target: usize = if (s.node_limit != 0) @min(s.configured_threads, s.node_limit) else s.configured_threads;
+            const cp = s.gpa.create(Checkpoint) catch {
+                s.iterate();
+                return;
+            };
+            defer s.gpa.destroy(cp);
+            s.saveState(cp);
+            var team: @import("smp_iteration.zig").Team = .{};
+            if (target >= 4 and s.node_limit == 0) {
+                const moves: *const [rs.max_root_moves][4]u8 = @ptrCast(&s.node_state.move_list[1]);
+                team.initMoves(moves[0..s.dgByte(0xA518)]);
+                const helpers = s.configured_threads - 1;
+                const groups = helpers - @as(u8, @intFromBool(s.configured_threads >= 8));
+                team.group_count = @intCast(@min(team.root_count, groups));
+                s.team = &team;
+            }
+            defer s.team = null;
+            s.finish_helpers.store(false, .release);
+            var jobs: [31]std.Thread = undefined;
+            var launched: usize = 0;
+            const original_limit = s.node_limit;
+            defer s.node_limit = original_limit;
+            for (0..target - 1) |i| {
+                const h = s.peers[i].?;
+                h.restoreState(cp);
+                h.beginSearch();
+                h.helper_id = @intCast(i + 1);
+                h.node.worker_id = h.helper_id;
+                h.leader = s;
+                h.team = s.team;
+                h.node.shared_tt = s.shared_owner;
+                h.eval_in = s.eval_in;
+                h.failure = null;
+                h.tb_files = s.tb_files;
+                h.pawn_hash.tables = s.pawn_hash.tables;
+                h.node_limit = original_limit / target;
+                jobs[i] = std.Thread.spawn(.{ .stack_size = 4 * 1024 * 1024 }, helperMain, .{h}) catch break;
+                launched += 1;
+            }
+            if (original_limit != 0) s.node_limit = original_limit - (original_limit / target) * launched;
+            s.iterate();
+            s.finish_helpers.store(true, .release);
+            for (jobs[0..launched], 0..) |job, i| {
+                job.join();
+                const h = s.peers[i].?;
+                h.team = null;
+                s.helpers_with_nodes += @intFromBool(h.nodes != 0);
+                s.peers_nodes += h.nodes;
+                s.node.high_slot = @max(s.node.high_slot, h.node.high_slot);
+                if (h.failure) |why| s.fail("SMP helper failed: {s}", .{why});
+            }
         }
 
         /// One search from the image at main 0000:0526 (`entry` .own): main before the
@@ -1635,9 +1911,11 @@ pub fn EngineRoot(comptime fixes: pos.Fixes) type {
             // lost: their image check reports it (Debug, ReleaseSafe test builds).
             if (builtin.is_test) si.checkImage(&s.node);
             s.beginSearch();
+            if (s.shared_owner) |t| t.advance();
+            for (s.peers[0 .. s.configured_threads - 1]) |peer| if (peer) |h| h.published_nodes.store(0, .monotonic);
             const exits0 = if (builtin.is_test) s.node.codec.exits else 0;
             const x = s.prepareIn(entry);
-            if (x == .iteration_loop and s.failure == null) s.iterate();
+            if (x == .iteration_loop and s.failure == null) s.iterateTeam();
             // Stage B step 8, stage 5: no callee of main or of the loop stores the members
             // to the tests' image (counted in test builds; a hook's own stores count).
             if (builtin.is_test) s.search_exits = s.node.codec.exits - exits0;

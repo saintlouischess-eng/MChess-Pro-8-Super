@@ -28,7 +28,7 @@ pub fn build(b: *std.Build) void {
     addOriginalData(b, mod);
 
     const exe = b.addExecutable(.{
-        .name = if (fixes) "mchess" else "mchess-original",
+        .name = if (fixes) "mchess-pro-8.0-smp" else "mchess-original",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/main.zig"),
             .target = target,
@@ -127,9 +127,8 @@ const release_targets = [_]ReleaseTarget{
 fn addOriginalData(b: *std.Build, mod: *std.Build.Module) void {
     // The decrypted original: constant tables are read from its initialised data at
     // compile time (src/original.zig), never retyped.
-    mod.addAnonymousImport("mcp8_exe", .{
-        .root_source_file = b.path("reference/extracted/MCP8-decrypted.exe"),
-    });
+    for ([_][]const u8{ "dgroup", "far5857", "far5846" }) |name|
+        mod.addAnonymousImport(name, .{ .root_source_file = b.path(b.fmt("reference/release/{s}.bin", .{name})) });
     // The shipped tablebase and opening-book files, embedded in the engine
     // (src/engine_data.zig), so that the executable needs no reference folder at run time.
     for ([_][]const u8{ "KPK.TBW", "KPK.TBB", "KQK.TBW", "KQK.TBB", "KRK.TBW", "KRK.TBB" }) |name| {

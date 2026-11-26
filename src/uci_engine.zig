@@ -110,6 +110,7 @@ pub const Options = struct {
     /// `setHash`; docs/UCI.md). 60, the default, is the original's largest: two tables
     /// of 30,720 KB. Larger sizes are not the original's logic and are not offered.
     hash_mb: u32 = 60,
+    threads: u8 = 1,
     /// `OwnBook`: whether the original's opening book is consulted (docs/UCI.md). Off by
     /// default (owner, 2026-11-19), unlike the original, which starts with its tournament
     /// book on.
@@ -185,6 +186,7 @@ pub const Engine = struct {
     vtable: *const VTable,
 
     pub const VTable = struct {
+        optionError: ?*const fn (*anyopaque) ?[]const u8 = null,
         /// The options after a `setoption` changed them, and once at start-up.
         applyOptions: *const fn (ctx: *anyopaque, options: *const Options) void,
         /// `ucinewgame`. The shell follows it with `setPosition` of the start

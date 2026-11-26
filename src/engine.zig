@@ -120,6 +120,7 @@ pub fn EngineOf(comptime fixes: pos.Fixes) type {
         /// The `Hash` size, MB, whose dialog entry the images hold (`setHash`); start-up's
         /// tables are what 60 MB gives.
         hash_mb: u32 = 60,
+        option_error: ?[]const u8 = null,
         /// Whether `info` lines are printed (the tests run searches with it off and on).
         reporting: bool = true,
         /// The position asked for: its route, start and moves (`moves[0..move_count]`;
@@ -245,6 +246,7 @@ pub fn EngineOf(comptime fixes: pos.Fixes) type {
         }
 
         const vtable: uci_engine.Engine.VTable = .{
+            .optionError = optionError,
             .applyOptions = applyOptions,
             .newGame = newGame,
             .setPosition = setPosition,
@@ -257,6 +259,13 @@ pub fn EngineOf(comptime fixes: pos.Fixes) type {
 
         fn applyOptions(ctx: *anyopaque, options: *const uci_engine.Options) void {
             const e = self(ctx);
+            e.option_error = null;
+            if (options.hash_mb != e.options.hash_mb or options.threads != e.options.threads) {
+                e.root.configureResources(options.hash_mb, options.threads) catch {
+                    e.option_error = "cannot allocate requested MChess SMP resources";
+                    return;
+                };
+            }
             e.options = options.*;
             e.setBook(options.own_book);
             e.setBookKind(options.book);
@@ -284,6 +293,10 @@ pub fn EngineOf(comptime fixes: pos.Fixes) type {
         /// at the largest size (`table_slots`), as the original's XMS blocks are never
         /// reallocated: the mask keeps the index within the size in use. Start-up's total,
         /// 2 x 30,720 KB, is what 60 MB gives, so the default types nothing.
+        fn optionError(ctx: *anyopaque) ?[]const u8 {
+            return self(ctx).option_error;
+        }
+
         pub fn setHash(e: *Self, mb: u32) void {
             const kb: i32 = @intCast(@as(u32, std.math.clamp(mb, 1, 60)) * 1024);
             _ = engine_root.hashMenuAt(e.root.checkpointHome(e.loop_cp), kb);
@@ -739,6 +752,12 @@ pub fn EngineOf(comptime fixes: pos.Fixes) type {
             s.observer = rep.observer();
             e.point("before the search");
             const o = s.search(.own);
+            out.print("info string completed_root_depth {d}", .{rep.completed});
+            if (s.configured_threads > 1) out.print("info string adopted_full_iterations {d}", .{s.adopted_iterations});
+            if (s.shared_owner) |t| out.print("info string SMP workers {d}/{d} helper_nodes {d} hash_bytes {d} high_slot {d} leader_peer_hits {d}", .{
+                @as(u8, @intFromBool(s.nodes != 0)) + s.helpers_with_nodes, s.configured_threads, s.peers_nodes,
+                t.slots.len * 16,                                           s.node.high_slot,     s.node.peer_hits,
+            });
             e.point("after the search");
             s.observer = null;
             e.time_log = rep.log;

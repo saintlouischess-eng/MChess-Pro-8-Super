@@ -1,0 +1,21 @@
+[Event "MChess Pro 8.0 SMP local clock test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "MChess Pro 8 Super"]
+[Black "MChess Pro 8"]
+[Result "1-0"]
+[TimeControl "12+0.1"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd2 d5 6. Nf3 b6 7. cxd5 exd5 8. Rc1 c6 9. Bd3 Bd6 10. O-O Re8 11. Qc2 Qe7 12. Nb5 Ba6 13. Nxd6 Bxd3 14. Qxd3 Qxd6 15. Qf5 Qe7 16. Ne5 Ne4 17. Bb4 c5 18. Ba3 g6 19. Qf4 Qe6 20. b3 a5 21. Bb2 g5 22. Qg4 Nc6 23. f3 Nxe5 24. Qxe6 fxe6 25. dxe5 Nd2 26. Rf2 Nxb3 27. axb3 a4 28. bxa4 Rxa4 29. Bc3 g4 30. fxg4 b5 31. Be1 Rc4 32. Rfc2 Rc8 33. Rxc4 dxc4 34. Kf2 Ra8 35. Ke2 Ra2+ 36. Bd2 Kf8 37. Kd1 Ke8 38. Rc2 Ra3 39. h4 Rd3 40. Kc1 Rd5 41. Ra2 b4 42. Ra7 Rd7 43. Rxd7 Kxd7 44. Kc2 Kc6 45. h5 Kd7 46. e4 Ke7 47. Be3 b3+ 48. Kc3 Ke8 49. Bc1 Kf7 50. Kxc4 Ke8 51. Kxb3 Ke7 52. g5 Kf8 53. Bf4 Kf7 54. Be3 Ke8 55. g6 hxg6 56. hxg6 Kf8 57. Bh6+ Kg8 58. Kb2 Kh8 59. g7+ Kh7 60. Kc3 Kg8 61. Kc4 Kf7 62. Kxc5 Kg8 63. Kd6 Kf7 64. g3 Kg8 65. Kxe6 Kh7 66. Kf7 Kxh6 67. g8=Q Kh5 68. Qg6# 1-0
+
+[Event "MChess Pro 8.0 SMP local clock test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "MChess Pro 8"]
+[Black "MChess Pro 8 Super"]
+[Result "0-1"]
+[TimeControl "12+0.1"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd2 c5 6. dxc5 Bxc5 7. Nf3 Nc6 8. Bd3 d5 9. cxd5 exd5 10. O-O Bg4 11. Rc1 d4 12. Ne4 Bb6 13. h3 Bh5 14. Qc2 Bxf3 15. Nxf6+ Qxf6 16. gxf3 Ne5 17. Bxh7+ Kh8 18. Be4 Nxf3+ 19. Bxf3 Qxf3 20. Kh2 Rad8 21. Qd1 Qf5 22. Qc2 Qe5+ 23. f4 Qe6 24. exd4 Bxd4 25. Ba5 Rc8 26. Qd3 Bxb2 27. Rb1 Bf6 28. Rf2 b6 29. Be1 Rfd8 30. Qe2 Qxe2 31. Rxe2 Re8 32. Rg2 Rc7 33. Rd1 Rce7 34. Bg3 Re2 35. Rd2 Rxd2 36. Rxd2 Kh7 37. Kg2 Rc8 38. Kf3 Rc3+ 39. Kg4 Ra3 40. Re2 g6 41. Bh4 Bd4 42. Bf2 Ba1 43. h4 Kh6 44. Bg3 f5+ 45. Kh3 Bd4 46. Kg2 Kh5 47. Bh2 Kg4 48. Kf1 Kh3 49. Rc2 Rf3+ 50. Ke1 Rc3 51. Rd2 Rc1+ 52. Ke2 Bc5 53. a4 Kxh2 54. Rd7 Rc4 55. Rxa7 Re4+ 56. Kd3 Rxf4 57. a5 Rxh4 58. a6 g5 59. Rf7 Ra4 60. Rxf5 g4 61. Rh5+ Kg2 62. Rh4 Ra3+ 63. Ke4 g3 64. Rh6 Rxa6 65. Rg6 Ra4+ 66. Kd3 Kf3 67. Rf6+ Rf4 68. Rg6 b5 69. Kc2 Rg4 70. Rf6+ Ke4 71. Re6+ Kd5 72. Re2 g2 73. Re1 Rf4 74. Rc1 Rc4+ 75. Kb1 Rxc1+ 76. Kxc1 g1=Q+ 77. Kd2 Be3+ 78. Kd3 Qe1 79. Kc2 Qb4 80. Kd3 Qd2# 0-1

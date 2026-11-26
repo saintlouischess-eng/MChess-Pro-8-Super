@@ -742,10 +742,9 @@ test "prepare_eval DEV-011: corrected, the blocked-wing rules take the per-file 
 /// White's pawn table as the 0620 fill leaves it: the signed byte 5857:0620 at the
 /// mirrored square (DG:19DE), squares 31..88.
 fn fill0620(sq: usize) i16 {
-    const exe = @embedFile("mcp8_exe");
-    const header_bytes: usize = @as(usize, std.mem.readInt(u16, exe[8..10], .little)) * 16;
+    const table = @embedFile("far5857");
     const mirror = @import("original.zig").dgroup(0x19DE, 100);
-    return @as(i8, @bitCast(exe[header_bytes + 0x58570 + 0x620 + mirror[sq]]));
+    return @as(i8, @bitCast(table[0x620 + @as(usize, mirror[sq])]));
 }
 
 test "prepare_eval DEV-012: corrected, White's pawn table with only O-O lost is the 0620 fill, as Black's" {

@@ -34,14 +34,11 @@ const Position = pos.Position;
 // Constant tables, read from the original's file at compile time
 // ---------------------------------------------------------------------------
 
-const exe = @embedFile("mcp8_exe");
-const header_bytes: usize = @as(usize, std.mem.readInt(u16, exe[8..10], .little)) * 16;
-
 /// The far data segment 5857 (26 constant tables, docs/arch/51 Appendix A), up to
 /// 5857:0E60 where the hash random table's segment starts.
-const far5857: [0xE60]u8 = exe[header_bytes + 0x58570 ..][0..0xE60].*;
+const far5857: [0xE60]u8 = @embedFile("far5857")[0..0xe60].*;
 /// 5846:0000, 40 bytes, copied to DG:3766 at 0000:E5D6.
-const far5846: [0x28]u8 = exe[header_bytes + 0x58460 ..][0..0x28].*;
+const far5846: [0x28]u8 = @embedFile("far5846")[0..0x28].*;
 
 inline fn fb(off: usize) u8 {
     return far5857[off];

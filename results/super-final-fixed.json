@@ -1,0 +1,332 @@
+{
+  "sha256": {
+    "R3": "4f86ce069e0dbe32c1d7fbf5351c0c9b6072173ff2762ecd723fc77e1c361854",
+    "candidate": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b"
+  },
+  "cases": [
+    [
+      16,
+      7,
+      "r2q1rk1/pbp1bpp1/1pnpp2p/8/2PPN3/1N4B1/PP2BPPP/R2QK2R b KQ - 0 12"
+    ],
+    [
+      26,
+      13,
+      "2bqr1k1/r2nppbp/p2p2p1/2pP2B1/3PP3/1R3P1P/P2QN1P1/4KB1R b K - 0 15"
+    ],
+    [
+      36,
+      20,
+      "r3k2r/1bpnq1b1/1p1pp2p/pP3pp1/2PP4/4PNP1/P1BN1PP1/1R1Q1RK1 b kq - 5 15"
+    ],
+    [
+      46,
+      29,
+      "r1b3k1/1p1Pbpp1/1Bn4p/p7/P3P3/8/1q3PBP/2RQ1RK1 b - - 0 23"
+    ],
+    [
+      56,
+      36,
+      "2r1r1k1/4p1bp/Q4pp1/3q4/3Pb3/P3RN2/1B3PPP/R5K1 w - - 6 26"
+    ],
+    [
+      66,
+      43,
+      "1r5b/2kn2r1/3p1pp1/1ppP1P1p/4P3/2N1R1P1/1PKN2P1/7R b - - 1 30"
+    ],
+    [
+      76,
+      50,
+      "B6k/6pp/b4p2/ppb1q3/2r5/P1n1P1P1/1QR3NP/R6K w - - 0 34"
+    ],
+    [
+      86,
+      59,
+      "5k2/2b3pp/1q1p1p2/3QpP2/P1PpNP2/6P1/6KP/8 b - - 4 38"
+    ]
+  ],
+  "hash_mib": 1024,
+  "command": "depth 9",
+  "pairs": [
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 16,
+      "ply": 7,
+      "command": "depth 9",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.2429,
+        "score": [
+          "cp",
+          "-3"
+        ],
+        "nodes": 71807301,
+        "move": "f7f5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 0.8771,
+        "score": [
+          "cp",
+          "-3"
+        ],
+        "nodes": 59885595,
+        "move": "f7f5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 26,
+      "ply": 13,
+      "command": "depth 9",
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 3.1351,
+        "score": [
+          "cp",
+          "81"
+        ],
+        "nodes": 106529892,
+        "move": "a7b7",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 2.8459,
+        "score": [
+          "cp",
+          "81"
+        ],
+        "nodes": 98876275,
+        "move": "a7b7",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 36,
+      "ply": 20,
+      "command": "depth 9",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.9776,
+        "score": [
+          "cp",
+          "172"
+        ],
+        "nodes": 71816607,
+        "move": "e7f7",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.4507,
+        "score": [
+          "cp",
+          "171"
+        ],
+        "nodes": 69763663,
+        "move": "e7f7",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 2
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 46,
+      "ply": 29,
+      "command": "depth 9",
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.8434,
+        "score": [
+          "cp",
+          "-113"
+        ],
+        "nodes": 131579394,
+        "move": "b2b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.8562,
+        "score": [
+          "cp",
+          "-113"
+        ],
+        "nodes": 132157297,
+        "move": "b2b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 56,
+      "ply": 36,
+      "command": "depth 9",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.4607,
+        "score": [
+          "cp",
+          "-39"
+        ],
+        "nodes": 74145445,
+        "move": "a1e1",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 1.2892,
+        "score": [
+          "cp",
+          "-39"
+        ],
+        "nodes": 71701179,
+        "move": "a1e1",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 2
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 66,
+      "ply": 43,
+      "command": "depth 9",
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 0.568,
+        "score": [
+          "cp",
+          "52"
+        ],
+        "nodes": 41548780,
+        "move": "d7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 0.6053,
+        "score": [
+          "cp",
+          "54"
+        ],
+        "nodes": 42848932,
+        "move": "d7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 76,
+      "ply": 50,
+      "command": "depth 9",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 5.0027,
+        "score": [
+          "cp",
+          "-32"
+        ],
+        "nodes": 185631473,
+        "move": "c2d2",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 3.6051,
+        "score": [
+          "cp",
+          "-31"
+        ],
+        "nodes": 170715820,
+        "move": "a8f3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 86,
+      "ply": 59,
+      "command": "depth 9",
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 3.1282,
+        "score": [
+          "cp",
+          "0"
+        ],
+        "nodes": 241130200,
+        "move": "e5f4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 3
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 2.7941,
+        "score": [
+          "cp",
+          "0"
+        ],
+        "nodes": 215496915,
+        "move": "e5f4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    }
+  ]
+}

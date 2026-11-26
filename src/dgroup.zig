@@ -40,21 +40,14 @@ pub const Entry = maps.Entry;
 pub const size = 0x10000;
 pub const Image = [size]u8;
 
-const exe = @embedFile("mcp8_exe");
-
-const file_offset: usize = blk: {
-    const header_paragraphs = std.mem.readInt(u16, exe[8..10], .little);
-    break :blk @as(usize, header_paragraphs) * 16 + original.dgroup_segment * 16;
-};
-
 /// Bytes of DGROUP the executable file holds (DG:0000 up to the end of the file).
-pub const initialised_len: usize = @min(size, exe.len - file_offset);
+pub const initialised_len: usize = 0x3200;
 
 /// The image as the program is loaded: the executable's initialised data, then zeros.
 pub const initial: Image = blk: {
     @setEvalBranchQuota(10_000);
     var img: Image = @splat(0);
-    @memcpy(img[0..initialised_len], exe[file_offset..][0..initialised_len]);
+    @memcpy(img[0..initialised_len], @embedFile("dgroup")[0..initialised_len]);
     break :blk img;
 };
 

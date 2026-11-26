@@ -1,0 +1,128 @@
+{
+  "candidate_sha256": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b",
+  "32_threads_fresh": {
+    "comparisons": 16,
+    "R3_mean": 9.625,
+    "candidate_mean": 9.75,
+    "gain_in_plies": 0.125,
+    "deeper": 3,
+    "equal": 12,
+    "shallower": 1,
+    "R3_seconds": 90.63,
+    "candidate_seconds": 90.634
+  },
+  "32_threads_deleted_match": {
+    "comparisons": 13,
+    "R3_mean": 9.153846153846153,
+    "candidate_mean": 9.538461538461538,
+    "gain_in_plies": 0.38461538461538464,
+    "deeper": 4,
+    "equal": 9,
+    "shallower": 0,
+    "R3_seconds": 46.038,
+    "candidate_seconds": 46.039
+  },
+  "scaling": {
+    "4": {
+      "comparisons": 4,
+      "R3_mean": 8.75,
+      "candidate_mean": 9,
+      "gain_in_plies": 0.25,
+      "deeper": 1,
+      "equal": 3,
+      "shallower": 0,
+      "R3_seconds": 10.003,
+      "candidate_seconds": 10.003
+    },
+    "8": {
+      "comparisons": 4,
+      "R3_mean": 9,
+      "candidate_mean": 9.25,
+      "gain_in_plies": 0.25,
+      "deeper": 1,
+      "equal": 3,
+      "shallower": 0,
+      "R3_seconds": 10.003,
+      "candidate_seconds": 10.003
+    },
+    "12": {
+      "comparisons": 4,
+      "R3_mean": 9.25,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0.25,
+      "deeper": 1,
+      "equal": 3,
+      "shallower": 0,
+      "R3_seconds": 10.004,
+      "candidate_seconds": 10.004
+    },
+    "16": {
+      "comparisons": 4,
+      "R3_mean": 9.25,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0.25,
+      "deeper": 1,
+      "equal": 3,
+      "shallower": 0,
+      "R3_seconds": 10.004,
+      "candidate_seconds": 10.004
+    },
+    "20": {
+      "comparisons": 4,
+      "R3_mean": 9.5,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0,
+      "deeper": 0,
+      "equal": 4,
+      "shallower": 0,
+      "R3_seconds": 10.004,
+      "candidate_seconds": 10.004
+    },
+    "24": {
+      "comparisons": 4,
+      "R3_mean": 9.25,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0.25,
+      "deeper": 1,
+      "equal": 3,
+      "shallower": 0,
+      "R3_seconds": 10.005,
+      "candidate_seconds": 10.005
+    },
+    "28": {
+      "comparisons": 4,
+      "R3_mean": 9.5,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0,
+      "deeper": 0,
+      "equal": 4,
+      "shallower": 0,
+      "R3_seconds": 10.005,
+      "candidate_seconds": 10.005
+    },
+    "32": {
+      "comparisons": 4,
+      "R3_mean": 9.5,
+      "candidate_mean": 9.5,
+      "gain_in_plies": 0,
+      "deeper": 0,
+      "equal": 4,
+      "shallower": 0,
+      "R3_seconds": 10.007,
+      "candidate_seconds": 10.006
+    }
+  },
+  "32_threads_fixed9": {
+    "comparisons": 8,
+    "R3_mean": 9,
+    "candidate_mean": 9,
+    "gain_in_plies": 0,
+    "deeper": 0,
+    "equal": 8,
+    "shallower": 0,
+    "R3_seconds": 17.785,
+    "candidate_seconds": 15.897
+  },
+  "tactics_checked": 64,
+  "clock_games": 2
+}

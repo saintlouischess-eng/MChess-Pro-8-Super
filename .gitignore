@@ -1,6 +1,11 @@
 # Build output
 zig-out*/
+smp-candidate/
 .zig-cache/
+.local-tools/
+__pycache__/
 
 # The original program's files, which the build reads and which are not part of this repository
 /reference/
+
+/test-results/

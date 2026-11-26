@@ -1,0 +1,74 @@
+{
+  "comparison": "MChess Pro 8 Super vs original MChess Pro 8.0 UCI",
+  "time_control": "180+2",
+  "sha256": {
+    "MChess Pro 8 Super (4 threads)": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b",
+    "MChess Pro 8.0 UCI": "e144e4b074c664497e89dc7d93eca7f3f6a3aa1bc9a6f9920a5c34f30486b7e2"
+  },
+  "threads": [
+    4,
+    1
+  ],
+  "hash_MiB": [
+    1024,
+    60
+  ],
+  "concurrency": 8,
+  "cpu_budget": 32,
+  "ponder": false,
+  "opening_book": {
+    "name": "Balanced_GM_8move_5-3-26_BIG.cleaned_ECO500_COMPLETE.bin",
+    "depth": 16
+  },
+  "opening_seed": 2026111701,
+  "paired_openings": 50,
+  "attempts": 100,
+  "legal_plies_replayed": 15840,
+  "termination": {
+    "checkmate": 53,
+    "insufficient_material": 13,
+    "threefold_repetition": 31,
+    "fifty_moves": 3
+  },
+  "official_games": 100,
+  "match_stats": {
+    "games": 100,
+    "wins": 36,
+    "draws": 47,
+    "losses": 17,
+    "score": 59.5,
+    "score_pct": 59.5,
+    "draw_pct": 47.0,
+    "pairs": 50,
+    "pentanomial": [
+      0,
+      8,
+      21,
+      15,
+      6
+    ],
+    "model": "Pentanomial opening-pair, logistic Elo",
+    "elo": 66.82477700555238,
+    "ci95": [
+      22.659621315502314,
+      113.24496755996374
+    ],
+    "ci95_conservative": [
+      -68.3143292514977,
+      227.1049613818426
+    ],
+    "los": 99.85689943526201,
+    "ci95_method": "Fixed-sample normal approximation; sample variance with Bessel correction",
+    "ci95_conservative_method": "Fixed-sample two-sided Hoeffding bound for independent bounded observations",
+    "los_method": "Normal approximation",
+    "ci": [
+      22.659621315502314,
+      113.24496755996374
+    ],
+    "ci_conservative": [
+      -68.31432925149767,
+      227.1049613818426
+    ],
+    "confidence": 95.0
+  }
+}

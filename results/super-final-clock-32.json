@@ -1,0 +1,620 @@
+{
+  "sha256": {
+    "R3": "4f86ce069e0dbe32c1d7fbf5351c0c9b6072173ff2762ecd723fc77e1c361854",
+    "candidate": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b"
+  },
+  "cases": [
+    [
+      18,
+      5,
+      "rnbqr1k1/p4pbp/1p1B1np1/2pP4/2N5/2N1P3/PP3PPP/R2QKB1R b KQ - 0 11",
+      4566
+    ],
+    [
+      28,
+      14,
+      "r1q2rbk/pp1np1bp/2n3p1/2P2pN1/8/Q1N1P1B1/PP3PPP/2R1KB1R b K - 6 14",
+      9687
+    ],
+    [
+      38,
+      18,
+      "r2qr1k1/ppbn1ppp/2p1p3/1PPp4/P2Pb3/3BPN1P/1B3PP1/R2Q1RK1 b - - 2 15",
+      5274
+    ],
+    [
+      48,
+      27,
+      "r1r3k1/pn1pbpp1/1p2pn1p/8/1PP1P3/P1N3P1/1B1N1PKP/R4R2 b - - 0 22",
+      4759
+    ],
+    [
+      58,
+      33,
+      "5r1k/p1p1Npp1/1p1rb2p/2bp4/6P1/1P1B3P/P1PPRP2/4R1K1 b - - 0 25",
+      4511
+    ],
+    [
+      68,
+      40,
+      "1rbr2k1/ppb3p1/3qppNp/2Nn4/3P4/PQ1B2P1/1P1RKP1P/2R5 b - - 3 25",
+      4516
+    ],
+    [
+      78,
+      45,
+      "1r4k1/5p1p/1p3bp1/7n/p1P1P3/4BN1P/5PP1/1R4K1 b - - 1 31",
+      5048
+    ],
+    [
+      88,
+      51,
+      "7r/5pk1/p1b1p2p/p1b1P1pQ/1q4N1/2N2PP1/1P4P1/1R5K b - - 1 34",
+      6943
+    ]
+  ],
+  "hash_mib": 1024,
+  "command": "recorded move times",
+  "pairs": [
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 18,
+      "ply": 5,
+      "command": "movetime 4566",
+      "R3": {
+        "completed": 9,
+        "reported": 10,
+        "wall": 4.5672,
+        "score": [
+          "cp",
+          "10"
+        ],
+        "nodes": 275133666,
+        "move": "c8a6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 8,
+        "reported": 9,
+        "wall": 4.5675,
+        "score": [
+          "cp",
+          "-26"
+        ],
+        "nodes": 282692783,
+        "move": "c8a6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 28,
+      "ply": 14,
+      "command": "movetime 9687",
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 9.6883,
+        "score": [
+          "cp",
+          "6"
+        ],
+        "nodes": 647993590,
+        "move": "e7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 2
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 9.6884,
+        "score": [
+          "cp",
+          "6"
+        ],
+        "nodes": 634733660,
+        "move": "e7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 38,
+      "ply": 18,
+      "command": "movetime 5274",
+      "R3": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 5.2754,
+        "score": [
+          "cp",
+          "19"
+        ],
+        "nodes": 375355361,
+        "move": "e4d3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 5.2757,
+        "score": [
+          "cp",
+          "19"
+        ],
+        "nodes": 386425717,
+        "move": "e4d3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 48,
+      "ply": 27,
+      "command": "movetime 4759",
+      "candidate": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 4.7606,
+        "score": [
+          "cp",
+          "11"
+        ],
+        "nodes": 357540883,
+        "move": "f6g4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 4.7607,
+        "score": [
+          "cp",
+          "5"
+        ],
+        "nodes": 351385816,
+        "move": "f6g4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 58,
+      "ply": 33,
+      "command": "movetime 4511",
+      "R3": {
+        "completed": 10,
+        "reported": 11,
+        "wall": 4.5123,
+        "score": [
+          "cp",
+          "-1"
+        ],
+        "nodes": 381356892,
+        "move": "a7a5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 10,
+        "reported": 11,
+        "wall": 4.5129,
+        "score": [
+          "cp",
+          "-1"
+        ],
+        "nodes": 388968348,
+        "move": "a7a5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 68,
+      "ply": 40,
+      "command": "movetime 4516",
+      "candidate": {
+        "completed": 9,
+        "reported": 10,
+        "wall": 4.5178,
+        "score": [
+          "cp",
+          "37"
+        ],
+        "nodes": 309677156,
+        "move": "b7b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 9,
+        "reported": 10,
+        "wall": 4.5173,
+        "score": [
+          "cp",
+          "38"
+        ],
+        "nodes": 307700667,
+        "move": "b7b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 78,
+      "ply": 45,
+      "command": "movetime 5048",
+      "R3": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 5.0493,
+        "score": [
+          "cp",
+          "94"
+        ],
+        "nodes": 470732981,
+        "move": "a4a3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 5.0496,
+        "score": [
+          "cp",
+          "94"
+        ],
+        "nodes": 472720478,
+        "move": "a4a3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 1,
+      "game": 88,
+      "ply": 51,
+      "command": "movetime 6943",
+      "candidate": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 6.9443,
+        "score": [
+          "cp",
+          "377"
+        ],
+        "nodes": 448220431,
+        "move": "a5a4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 10,
+        "reported": 11,
+        "wall": 6.944,
+        "score": [
+          "cp",
+          "377"
+        ],
+        "nodes": 437983457,
+        "move": "a5a4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 88,
+      "ply": 51,
+      "command": "movetime 6943",
+      "R3": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 6.9444,
+        "score": [
+          "cp",
+          "377"
+        ],
+        "nodes": 439168320,
+        "move": "a5a4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 6.9443,
+        "score": [
+          "cp",
+          "377"
+        ],
+        "nodes": 448680312,
+        "move": "a5a4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 78,
+      "ply": 45,
+      "command": "movetime 5048",
+      "candidate": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 5.0496,
+        "score": [
+          "cp",
+          "94"
+        ],
+        "nodes": 473777761,
+        "move": "a4a3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 11,
+        "reported": 11,
+        "wall": 5.0494,
+        "score": [
+          "cp",
+          "94"
+        ],
+        "nodes": 471192390,
+        "move": "a4a3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 68,
+      "ply": 40,
+      "command": "movetime 4516",
+      "R3": {
+        "completed": 9,
+        "reported": 10,
+        "wall": 4.5175,
+        "score": [
+          "cp",
+          "38"
+        ],
+        "nodes": 307319435,
+        "move": "b7b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 10,
+        "wall": 4.5181,
+        "score": [
+          "cp",
+          "38"
+        ],
+        "nodes": 308982535,
+        "move": "b7b6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 58,
+      "ply": 33,
+      "command": "movetime 4511",
+      "candidate": {
+        "completed": 10,
+        "reported": 11,
+        "wall": 4.5125,
+        "score": [
+          "cp",
+          "-1"
+        ],
+        "nodes": 386931788,
+        "move": "a7a5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 3
+      },
+      "R3": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 4.5127,
+        "score": [
+          "cp",
+          "0"
+        ],
+        "nodes": 384915464,
+        "move": "a7a5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 48,
+      "ply": 27,
+      "command": "movetime 4759",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 4.7603,
+        "score": [
+          "cp",
+          "5"
+        ],
+        "nodes": 350584757,
+        "move": "f6g4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 4.7604,
+        "score": [
+          "cp",
+          "11"
+        ],
+        "nodes": 357414902,
+        "move": "f6g4",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 38,
+      "ply": 18,
+      "command": "movetime 5274",
+      "candidate": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 5.2757,
+        "score": [
+          "cp",
+          "19"
+        ],
+        "nodes": 385745815,
+        "move": "e4d3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 10,
+        "reported": 10,
+        "wall": 5.2754,
+        "score": [
+          "cp",
+          "19"
+        ],
+        "nodes": 375145460,
+        "move": "e4d3",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 28,
+      "ply": 14,
+      "command": "movetime 9687",
+      "R3": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 9.6886,
+        "score": [
+          "cp",
+          "6"
+        ],
+        "nodes": 627632090,
+        "move": "e7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "candidate": {
+        "completed": 9,
+        "reported": 9,
+        "wall": 9.6887,
+        "score": [
+          "cp",
+          "6"
+        ],
+        "nodes": 638322694,
+        "move": "e7e5",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 1
+      }
+    },
+    {
+      "threads": 32,
+      "trial": 2,
+      "game": 18,
+      "ply": 5,
+      "command": "movetime 4566",
+      "candidate": {
+        "completed": 8,
+        "reported": 9,
+        "wall": 4.5678,
+        "score": [
+          "cp",
+          "-26"
+        ],
+        "nodes": 277201906,
+        "move": "c8a6",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      },
+      "R3": {
+        "completed": 8,
+        "reported": 9,
+        "wall": 4.5675,
+        "score": [
+          "cp",
+          "-25"
+        ],
+        "nodes": 270296132,
+        "move": "c8b7",
+        "workers": 32,
+        "hash_bytes": 1073741824,
+        "adopted": 0
+      }
+    }
+  ]
+}

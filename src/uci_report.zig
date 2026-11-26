@@ -324,6 +324,7 @@ pub fn Reporter(comptime R: type) type {
         /// in use (the slots its index reaches: `Hash`, docs/UCI.md; at least 4,096), in
         /// permille (a slot is used when its bound bits, byte 8 & C0h, are set).
         pub fn hashfull(r: *const Self) u32 {
+            if (r.root.shared_owner) |t| return t.hashfull();
             const in_use = @min(r.root.hashSlotsInUse(), r.root.tables[0].slots.len);
             // As a usize: @min with the constant gives a 9-bit type, and 2 * n would overflow it.
             const n: usize = @min(in_use, 500);
@@ -363,7 +364,7 @@ pub fn Reporter(comptime R: type) type {
             var buf: [1024]u8 = undefined;
             var w: std.Io.Writer = .fixed(&buf);
             const ms = r.elapsedMs();
-            const nodes = r.root.nodes;
+            const nodes = r.root.reportNodes();
             const nps = nodes * 1000 / @max(ms, 1);
             var sb: [16]u8 = undefined;
             const sel: i16 = @max(r.root.max_ply - 1, depth);
@@ -539,7 +540,7 @@ pub fn Reporter(comptime R: type) type {
                 return;
             }
             // The last line already says it all when the search has not moved on since.
-            if (r.last_nodes == r.root.nodes and r.bound == .exact and r.lines > 0) return;
+            if (r.last_nodes == r.root.reportNodes() and r.bound == .exact and r.lines > 0) return;
             r.pvLine(&st, r.depth, r.score, r.bound);
         }
     };

@@ -499,6 +499,13 @@ pub fn rootSearch(st: *RootState, env: anytype, bp: u16, hi_in: i16, lo: i16) i1
             }
         }
         // ---- 23AC ----
+        if (@hasDecl(@TypeOf(env.*), "refuted")) {
+            if (i > 0 and si > lo and env.refuted(st.root_moves[iu], si)) {
+                st.root_scores[iu] = -20000 -% i;
+                i += 1;
+                continue;
+            }
+        }
         st.current_move.* = .{ st.root_moves[iu][0], st.root_moves[iu][1] };
         if (st.board[@as(u8, st.root_moves[iu][1])] != 0) st.current_move[0] |= 0x80;
         st.iter_start_elapsed.* = 0;
@@ -566,6 +573,8 @@ pub fn rootSearch(st: *RootState, env: anytype, bp: u16, hi_in: i16, lo: i16) i1
             if (di) |d| {
                 st.child_pv_length.* = 1;
                 score = d;
+            } else if (if (@hasDecl(@TypeOf(env.*), "exactChild")) env.exactChild(st.root_moves[iu]) else @as(?i16, null)) |cached| {
+                score = cached;
             } else {
                 var res: u16 = undefined;
                 if (st.depth.* == 1 or st.mate_mode.* != 0) {
@@ -600,7 +609,7 @@ pub fn rootSearch(st: *RootState, env: anytype, bp: u16, hi_in: i16, lo: i16) i1
             // ---- 274D ----
             if (score <= si) {
                 st.root_scores[iu] = -20000 -% i;
-                if (i == 0) {
+                if (i == 0 and !(if (@hasField(@TypeOf(env.*), "scouting")) env.scouting else false)) {
                     firstMoveFailLow(st, env, si);
                     return finish(st, si, i);
                 }
@@ -882,6 +891,8 @@ pub fn iterationLoop(st: *RootState, env: anytype, bp: u16) void {
             // The odd-depth skip.
             if (st.depth.* & 1 != 0) st.depth.* +%= 1;
         }
+        if (@hasDecl(@TypeOf(env.*), "nextWorkerDepth"))
+            st.depth.* = env.nextWorkerDepth(d, st.depth.*);
         const d2: i16 = st.depth.*; // 16B7
         const sc = st.last_score.*;
         // The mate stop.

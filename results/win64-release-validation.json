@@ -1,0 +1,224 @@
+{
+  "sha256": {
+    "original": "e144e4b074c664497e89dc7d93eca7f3f6a3aa1bc9a6f9920a5c34f30486b7e2",
+    "generic": "58a3a4aa7673f26056215ac2f27096b93c8745caba7fe2ae36ce842a29c21668",
+    "zen4": "c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b"
+  },
+  "one_thread_hash_MiB": 60,
+  "standard_checks": 36,
+  "match_position_checks": [
+    {
+      "game": "1",
+      "ply": 16,
+      "fen": "rnbq1rk1/1p2ppbp/p2p1np1/8/P2NP3/2N5/1PP1BPPP/R1BQ1RK1 w - - 4 9",
+      "move": "bestmove c1g5 ponder c8d7",
+      "depth": 8,
+      "score": [
+        "cp",
+        "5"
+      ],
+      "nodes": 4871977,
+      "pv": [
+        "c1g5",
+        "c8d7",
+        "c3d5",
+        "f8e8",
+        "g5f6",
+        "e7f6",
+        "e2f3",
+        "b8c6",
+        "b2b3"
+      ]
+    },
+    {
+      "game": "2",
+      "ply": 27,
+      "fen": "1rb2rk1/4Npbp/p1pp1np1/6B1/P3P3/8/1PPqBPPP/R2R2K1 b - - 0 14",
+      "move": "bestmove g8h8 ponder g5d2",
+      "depth": 8,
+      "score": [
+        "cp",
+        "-32"
+      ],
+      "nodes": 395202,
+      "pv": [
+        "g8h8",
+        "g5d2",
+        "f6e4",
+        "e7c8",
+        "f8c8",
+        "e2a6",
+        "c8e8",
+        "d2c1",
+        "g7b2",
+        "c1b2",
+        "b8b2",
+        "f2f3"
+      ]
+    },
+    {
+      "game": "3",
+      "ply": 36,
+      "fen": "r2qr1k1/5pp1/1n3n1p/3p1b2/p1pP1B2/P3P3/1Q1NBPPP/R1R3K1 w - - 0 19",
+      "move": "bestmove a1a2 ponder a8c8",
+      "depth": 8,
+      "score": [
+        "cp",
+        "44"
+      ],
+      "nodes": 4962786,
+      "pv": [
+        "a1a2",
+        "a8c8",
+        "b2c3",
+        "f5g6",
+        "a2b2",
+        "f6h5",
+        "e2h5",
+        "g6h5",
+        "c1b1",
+        "b6d7"
+      ]
+    },
+    {
+      "game": "4",
+      "ply": 47,
+      "fen": "7r/pp2k2b/2r1np1p/3p2p1/3Pn3/P1P1PB1P/3N1PPB/R3K2R b KQ - 0 24",
+      "move": "bestmove e4c3 ponder e1g1",
+      "depth": 8,
+      "score": [
+        "cp",
+        "-41"
+      ],
+      "nodes": 773532,
+      "pv": [
+        "e4c3",
+        "e1g1",
+        "h8c8",
+        "f1e1",
+        "h7d3",
+        "h2g3",
+        "e7f7",
+        "f3g4",
+        "f6f5",
+        "g4h5",
+        "f7g8"
+      ]
+    },
+    {
+      "game": "5",
+      "ply": 54,
+      "fen": "r2qr1k1/1p4bp/1np2pp1/8/pQ6/4BRP1/PP3PBP/4R1K1 w - - 4 28",
+      "move": "bestmove e1c1 ponder b6d7",
+      "depth": 8,
+      "score": [
+        "cp",
+        "14"
+      ],
+      "nodes": 3887172,
+      "pv": [
+        "e1c1",
+        "b6d7",
+        "c1d1",
+        "b7b5",
+        "f3f4",
+        "d8c8",
+        "f4d4",
+        "d7e5"
+      ]
+    },
+    {
+      "game": "6",
+      "ply": 65,
+      "fen": "3r2k1/7p/2p2rp1/2pqR3/p2n1P2/P1R1Q1P1/1P3B2/6K1 b - - 1 33",
+      "move": "bestmove d5a2 ponder c3c5",
+      "depth": 8,
+      "score": [
+        "cp",
+        "42"
+      ],
+      "nodes": 4078785,
+      "pv": [
+        "d5a2",
+        "c3c5",
+        "a2b2",
+        "e5e8",
+        "f6f8",
+        "e8e4",
+        "d4f5",
+        "e3e1",
+        "b2a3",
+        "c5c6"
+      ]
+    },
+    {
+      "game": "7",
+      "ply": 76,
+      "fen": "8/1p1b4/1p3p1p/1Pk1p1p1/P1P3P1/2K2P2/2B4P/8 w - - 5 39",
+      "move": "bestmove c2e4 ponder d7e6",
+      "depth": 8,
+      "score": [
+        "cp",
+        "-61"
+      ],
+      "nodes": 763403,
+      "pv": [
+        "c2e4",
+        "d7e6",
+        "e4d3",
+        "e6f7",
+        "d3e4",
+        "f7c4",
+        "e4b7",
+        "c4f7",
+        "b7e4"
+      ]
+    },
+    {
+      "game": "8",
+      "ply": 87,
+      "fen": "8/1pR4p/1p4p1/1P2pp2/k2r4/7P/5PP1/5K2 b - - 1 44",
+      "move": "bestmove h7h5 ponder c7b7",
+      "depth": 8,
+      "score": [
+        "cp",
+        "341"
+      ],
+      "nodes": 2445224,
+      "pv": [
+        "h7h5",
+        "c7b7",
+        "a4b5",
+        "b7e7",
+        "d4d5",
+        "h3h4",
+        "d5c5",
+        "e7e6",
+        "c5c1",
+        "f1e2",
+        "c1c2",
+        "e2d3",
+        "c2f2",
+        "e6e5",
+        "b5b4"
+      ]
+    }
+  ],
+  "all_three_matched": true,
+  "generic_maximum_configuration": {
+    "move": "d4c5",
+    "wall": 1.5017,
+    "cpu": 43.359,
+    "ram_mib": 4375.2,
+    "depth": 9,
+    "nodes": 85117119,
+    "nps": 56706941,
+    "time": 1501,
+    "active": 32,
+    "configured": 32,
+    "helper_nodes": 82326715,
+    "hash_bytes": 4294967296,
+    "high_slot": 268435064,
+    "leader_peer_hits": 65923
+  }
+}

@@ -1,0 +1,5 @@
+f7ea8b43798330d7fc78b0afc133152ec00a95cbfdaeafec91abadeb1b6f1374  MChess-Pro-8-Super-1.0-Windows-x64.zip
+58a3a4aa7673f26056215ac2f27096b93c8745caba7fe2ae36ce842a29c21668  MChess-Pro-8-Super-Win64.exe
+c9e06061fc0811ed26ad8b8f5d45703a8bdb0f745d39874f7f8e7e9e97ca1c9b  MChess-Pro-8-Super-Win64-Zen4.exe
+4f3cda6eea720963c242a7b6a23e74d9ee4b75c024a3c5aebb31ad797eb35a4a  MChess-Pro-8-Super-vs-original-100-games.pgn
+8be171ea1d038f16aa3b07344fd9214a920615850a8bedaf41fe5616071a90dd  Four-core-match.json

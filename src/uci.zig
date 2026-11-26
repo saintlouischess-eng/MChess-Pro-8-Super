@@ -22,8 +22,8 @@ const Output = uci_engine.Output;
 const Options = uci_engine.Options;
 const UciMove = fen.UciMove;
 
-pub const engine_name = "MChess Pro 8";
-pub const engine_author = "Marty Hirsch";
+pub const engine_name = "MChess Pro 8 Super";
+pub const engine_author = "Marty Hirsch; native port by Steve Maughan; SMP adaptation by Engine Arena";
 
 /// Most moves after `go searchmoves`.
 pub const max_searchmoves = 256;
@@ -62,12 +62,13 @@ fn echo(text: []const u8) []const u8 {
 
 /// `Hash`'s largest value, MB: 61,440 KB typed into the original's Settings / Hash-tables
 /// dialog gives its largest tables, 2 x 30,720 KB (owner decision 24).
-pub const max_hash_mb = 60;
+pub const max_hash_mb = if (@sizeOf(usize) >= 8) 4096 else 1024;
 
 /// The option declarations printed after `uci`.
 fn printOptions(out: Output) void {
     const d: Options = .{};
     out.print("option name Hash type spin default {d} min 1 max {d}", .{ d.hash_mb, max_hash_mb });
+    out.line("option name Threads type spin default 1 min 1 max 32");
     out.print("option name OwnBook type check default {}", .{d.own_book});
     out.print("option name Book type combo default {s} var Tournament var Standard var Variety", .{d.book.name()});
     out.print("option name Use Tablebases type check default {}", .{d.use_tablebases});
@@ -231,10 +232,13 @@ pub const Session = struct {
     }
 
     fn setOption(s: *Session, o: uci_parse.SetOption) void {
+        const previous = s.options;
         const v = o.value orelse "";
         const eq = std.ascii.eqlIgnoreCase;
         if (eq(o.name, "Hash")) {
             s.options.hash_mb = @intCast(spin(v, 1, max_hash_mb) orelse return s.badValue(o));
+        } else if (eq(o.name, "Threads")) {
+            s.options.threads = @intCast(spin(v, 1, 32) orelse return s.badValue(o));
         } else if (eq(o.name, "OwnBook")) {
             s.options.own_book = check(v) orelse return s.badValue(o);
         } else if (eq(o.name, "Book")) {
@@ -255,6 +259,12 @@ pub const Session = struct {
             return;
         }
         s.engine.applyOptions(&s.options);
+        if (s.engine.vtable.optionError) |getError| {
+            if (getError(s.engine.ctx)) |message| {
+                s.options = previous;
+                s.out.print("info string error: {s}", .{message});
+            }
+        }
     }
 
     fn badValue(s: *Session, o: uci_parse.SetOption) void {

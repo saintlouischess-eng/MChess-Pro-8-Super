@@ -78,6 +78,8 @@ test {
     _ = @import("fen_test.zig");
     _ = uci_parse;
     _ = @import("uci_parse_test.zig");
+    _ = @import("smp_root.zig");
+    _ = @import("smp_iteration.zig");
     _ = uci_engine;
     _ = pipe_io;
     _ = uci;
